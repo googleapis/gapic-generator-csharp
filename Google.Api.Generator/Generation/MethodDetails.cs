@@ -611,21 +611,26 @@ namespace Google.Api.Generator.Generation
             }
             else if (http != null)
             {
-                // Read routing headers(s) from any of the http urls
-                var url =
-                    !string.IsNullOrEmpty(http.Get) ? http.Get :
-                    !string.IsNullOrEmpty(http.Post) ? http.Post :
-                    !string.IsNullOrEmpty(http.Put) ? http.Put :
-                    !string.IsNullOrEmpty(http.Patch) ? http.Patch :
-                    !string.IsNullOrEmpty(http.Delete) ? http.Delete : null;
-                if (url != null)
+                // Read routing header(s) from the primary and any additional HTTP bindings.
+                var urls = http.AdditionalBindings.Prepend(http)
+                    .Select(GetHttpUrl)
+                    .Where(url => !string.IsNullOrEmpty(url));
+                foreach (var path in urls.SelectMany(ExtractBracedPaths).Distinct())
                 {
-                    foreach (var path in ExtractBracedPaths(url))
-                    {
-                        yield return RoutingHeader.CreateImplicit(WebUtility.UrlEncode(path), SplitVerifyFieldPath(path, requestDesc));
-                    }
+                    yield return RoutingHeader.CreateImplicit(WebUtility.UrlEncode(path), SplitVerifyFieldPath(path, requestDesc));
                 }
             }
+
+            static string GetHttpUrl(HttpRule rule) => rule.PatternCase switch
+            {
+                HttpRule.PatternOneofCase.Get => rule.Get,
+                HttpRule.PatternOneofCase.Post => rule.Post,
+                HttpRule.PatternOneofCase.Put => rule.Put,
+                HttpRule.PatternOneofCase.Patch => rule.Patch,
+                HttpRule.PatternOneofCase.Delete => rule.Delete,
+                HttpRule.PatternOneofCase.Custom => rule.Custom?.Path,
+                _ => null
+            };
 
             ExplicitRoutingHeaderPrecursor ExtractHeaderPrecursor(RoutingParameter param, int order)
             {

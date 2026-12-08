@@ -33,6 +33,30 @@ service RoutingHeaders {
 
   // Test method
   rpc ServerStreamingMethod(SimpleRequest) returns (stream Response) { option (google.api.http).post = "{name=items/*}/child"; };
+
+  // Test method
+  rpc AdditionalBindingsMethod(SimpleRequest) returns(Response) {
+    option (google.api.http) = {
+      get: "/v1/items"
+      additional_bindings {
+        get: "/v1/{name=items/*}"
+      }
+      additional_bindings {
+        get: "/v1/{name=other/*}"
+      }
+    };
+  };
+
+  // Test method
+  rpc AdditionalBindingsMultiMethod(NestedRequest) returns(Response) {
+    option (google.api.http) = {
+      post: "/v1/{name=items/*}:move"
+      body: "*"
+      additional_bindings {
+        get: "/v1/{nest1.nest2.name=items/*}/{name=items/*}:move"
+      }
+    };
+  };
 }
 
 message SimpleRequest {
