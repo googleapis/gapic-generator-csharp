@@ -39,6 +39,10 @@ namespace Testing.RoutingHeaders
             public AsyncUnaryCall<Response> NestedMultiMethodAsync(NestedRequest request, CallOptions options) => throw new NotImplementedException();
             public AsyncServerStreamingCall<Response> ServerStreamingMethod(SimpleRequest request, CallOptions options) =>
                 throw new NotImplementedException();
+            public Response AdditionalBindingsMethod(SimpleRequest request, CallOptions options) => throw new NotImplementedException();
+            public AsyncUnaryCall<Response> AdditionalBindingsMethodAsync(SimpleRequest request, CallOptions options) => throw new NotImplementedException();
+            public Response AdditionalBindingsMultiMethod(NestedRequest request, CallOptions options) => throw new NotImplementedException();
+            public AsyncUnaryCall<Response> AdditionalBindingsMultiMethodAsync(NestedRequest request, CallOptions options) => throw new NotImplementedException();
         }
     }
 

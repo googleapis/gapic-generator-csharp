@@ -35,6 +35,8 @@ namespace Testing.RoutingHeaders
         public gaxgrpc::CallSettings GetNoTemplateMethodSettings => throw new sys::NotImplementedException();
         public gaxgrpc::CallSettings NestedMultiMethodSettings => throw new sys::NotImplementedException();
         public gaxgrpc::CallSettings ServerStreamingMethodSettings => throw new sys::NotImplementedException();
+        public gaxgrpc::CallSettings AdditionalBindingsMethodSettings => throw new sys::NotImplementedException();
+        public gaxgrpc::CallSettings AdditionalBindingsMultiMethodSettings => throw new sys::NotImplementedException();
     }
 
     public abstract class RoutingHeadersClient
@@ -53,6 +55,8 @@ namespace Testing.RoutingHeaders
         private readonly gaxgrpc::ApiCall<SimpleRequest, Response> _callGetNoTemplateMethod;
         private readonly gaxgrpc::ApiCall<NestedRequest, Response> _callNestedMultiMethod;
         private readonly gaxgrpc::ApiServerStreamingCall<SimpleRequest, Response> _callServerStreamingMethod;
+        private readonly gaxgrpc::ApiCall<SimpleRequest, Response> _callAdditionalBindingsMethod;
+        private readonly gaxgrpc::ApiCall<NestedRequest, Response> _callAdditionalBindingsMultiMethod;
 
         // TEST_START
         public RoutingHeadersClientImpl(RoutingHeaders.RoutingHeadersClient grpcClient, RoutingHeadersSettings settings, mel::ILogger logger)
@@ -91,6 +95,12 @@ namespace Testing.RoutingHeaders
             _callServerStreamingMethod = clientHelper.BuildApiCall<SimpleRequest, Response>("ServerStreamingMethod", grpcClient.ServerStreamingMethod, effectiveSettings.ServerStreamingMethodSettings).WithGoogleRequestParam("name", request => request.Name);
             Modify_ApiCall(ref _callServerStreamingMethod);
             Modify_ServerStreamingMethodApiCall(ref _callServerStreamingMethod);
+            _callAdditionalBindingsMethod = clientHelper.BuildApiCall<SimpleRequest, Response>("AdditionalBindingsMethod", grpcClient.AdditionalBindingsMethodAsync, grpcClient.AdditionalBindingsMethod, effectiveSettings.AdditionalBindingsMethodSettings).WithGoogleRequestParam("name", request => request.Name);
+            Modify_ApiCall(ref _callAdditionalBindingsMethod);
+            Modify_AdditionalBindingsMethodApiCall(ref _callAdditionalBindingsMethod);
+            _callAdditionalBindingsMultiMethod = clientHelper.BuildApiCall<NestedRequest, Response>("AdditionalBindingsMultiMethod", grpcClient.AdditionalBindingsMultiMethodAsync, grpcClient.AdditionalBindingsMultiMethod, effectiveSettings.AdditionalBindingsMultiMethodSettings).WithGoogleRequestParam("name", request => request.Name).WithGoogleRequestParam("nest1.nest2.name", request => request.Nest1?.Nest2?.Name);
+            Modify_ApiCall(ref _callAdditionalBindingsMultiMethod);
+            Modify_AdditionalBindingsMultiMethodApiCall(ref _callAdditionalBindingsMultiMethod);
             OnConstruction(grpcClient, effectiveSettings, clientHelper);
         }
         // TEST_END
@@ -106,6 +116,8 @@ namespace Testing.RoutingHeaders
         partial void Modify_GetNoTemplateMethodApiCall(ref gaxgrpc::ApiCall<SimpleRequest, Response> call);
         partial void Modify_NestedMultiMethodApiCall(ref gaxgrpc::ApiCall<NestedRequest, Response> call);
         partial void Modify_ServerStreamingMethodApiCall(ref gaxgrpc::ApiServerStreamingCall<SimpleRequest, Response> call);
+        partial void Modify_AdditionalBindingsMethodApiCall(ref gaxgrpc::ApiCall<SimpleRequest, Response> call);
+        partial void Modify_AdditionalBindingsMultiMethodApiCall(ref gaxgrpc::ApiCall<NestedRequest, Response> call);
         partial void OnConstruction(RoutingHeaders.RoutingHeadersClient grpcClient, RoutingHeadersSettings settings, gaxgrpc::ClientHelper clientHelper);
 
         RoutingHeaders.RoutingHeadersClient GrpcClient { get; }
