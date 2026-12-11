@@ -169,7 +169,7 @@ namespace Google.Apis.Compute.preview
             ZoneVmExtensionPolicies = new ZoneVmExtensionPoliciesResource(this);
             Zones = new ZonesResource(this);
             BaseUri = GetEffectiveUri(BaseUriOverride, "https://compute.googleapis.com/compute/v1/");
-            BatchUri = GetEffectiveUri(null, "https://compute.googleapis.com/batch/compute/v1");
+            BatchUri = GetEffectiveUri(BaseUriOverride == null ? null : new System.Uri(new System.Uri(BaseUriOverride), "/batch/compute/v1").AbsoluteUri, "https://compute.googleapis.com/batch/compute/v1");
         }
 
         /// <summary>Gets the service supported features.</summary>

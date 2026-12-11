@@ -36,7 +36,7 @@ namespace Google.Apis.Assuredworkloads.v1
         {
             Organizations = new OrganizationsResource(this);
             BaseUri = GetEffectiveUri(BaseUriOverride, "https://assuredworkloads.googleapis.com/");
-            BatchUri = GetEffectiveUri(null, "https://assuredworkloads.googleapis.com/batch");
+            BatchUri = GetEffectiveUri(BaseUriOverride == null ? null : new System.Uri(new System.Uri(BaseUriOverride), "/batch").AbsoluteUri, "https://assuredworkloads.googleapis.com/batch");
         }
 
         /// <summary>Gets the service supported features.</summary>

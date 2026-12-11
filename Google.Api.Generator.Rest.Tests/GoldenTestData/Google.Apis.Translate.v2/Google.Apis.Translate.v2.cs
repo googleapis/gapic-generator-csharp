@@ -38,7 +38,7 @@ namespace Google.Apis.Translate.v2
             Languages = new LanguagesResource(this);
             Translations = new TranslationsResource(this);
             BaseUri = GetEffectiveUri(BaseUriOverride, "https://translation.googleapis.com/language/translate/");
-            BatchUri = GetEffectiveUri(null, "https://translation.googleapis.com/batch/translate");
+            BatchUri = GetEffectiveUri(BaseUriOverride == null ? null : new System.Uri(new System.Uri(BaseUriOverride), "/batch/translate").AbsoluteUri, "https://translation.googleapis.com/batch/translate");
         }
 
         /// <summary>Gets the service supported features.</summary>

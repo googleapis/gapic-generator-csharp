@@ -199,6 +199,7 @@ namespace Google.Api.Generator.Rest.Models
                 var basePathValue = _discoveryDoc.ServicePath;
                 var batchUriValue = _discoveryDoc.RootUrl + _discoveryDoc.BatchPath;
                 var batchPathValue = _discoveryDoc.BatchPath;
+                var baseUriOverride = IdentifierName("BaseUriOverride");
 
                 var baseUriProperty = AutoProperty(Modifier.Public | Modifier.Override, ctx.Type<string>(), "BaseUri", hasSetter: false)
                     .WithXmlDoc(XmlDoc.Summary("Gets the service base URI."));
@@ -213,13 +214,19 @@ namespace Google.Api.Generator.Rest.Models
                     .WithGetBody(batchPathValue)
                     .WithXmlDoc(XmlDoc.Summary("Gets the batch base path; ", XmlDoc.C("null"), " if unspecified."));
 
+                var uriType = ctx.Type<Uri>();
+                var batchUriOverride = baseUriOverride.EqualTo(Null).ConditionalOperator(
+                    Null,
+                    New(uriType)(New(uriType)(baseUriOverride), $"/{batchPathValue?.TrimStart('/')}").Access(nameof(Uri.AbsoluteUri)));
+
+
                 var resourceProperties = Resources.Select(resource => resource.GenerateProperty(ctx)).ToArray();
 
                 var parameterizedCtor = Ctor(Modifier.Public, cls, BaseInitializer(initializerParam))(initializerParam)
                     .WithBlockBody(
                         resourceProperties.Zip(Resources).Select(pair => pair.First.Assign(New(ctx.Type(pair.Second.Typ))(This)))
-                          .Append(baseUriProperty.Assign(Call("GetEffectiveUri")(IdentifierName("BaseUriOverride"), baseUriValue)))
-                          .Append(batchUriProperty.Assign(Call("GetEffectiveUri")(Null, batchUriValue)))
+                          .Append(baseUriProperty.Assign(Call("GetEffectiveUri")(baseUriOverride, baseUriValue)))
+                          .Append(batchUriProperty.Assign(Call("GetEffectiveUri")(batchUriOverride, batchUriValue)))
                           .ToArray())
                     .WithXmlDoc(
                         XmlDoc.Summary("Constructs a new service."),

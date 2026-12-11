@@ -43,7 +43,7 @@ namespace Google.Apis.Storage.v1
             Objects = new ObjectsResource(this);
             Projects = new ProjectsResource(this);
             BaseUri = GetEffectiveUri(BaseUriOverride, "https://storage.googleapis.com/storage/v1/");
-            BatchUri = GetEffectiveUri(null, "https://storage.googleapis.com/batch/storage/v1");
+            BatchUri = GetEffectiveUri(BaseUriOverride == null ? null : new System.Uri(new System.Uri(BaseUriOverride), "/batch/storage/v1").AbsoluteUri, "https://storage.googleapis.com/batch/storage/v1");
         }
 
         /// <summary>Gets the service supported features.</summary>

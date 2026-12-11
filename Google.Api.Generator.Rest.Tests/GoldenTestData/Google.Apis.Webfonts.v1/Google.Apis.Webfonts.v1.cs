@@ -36,7 +36,7 @@ namespace Google.Apis.Webfonts.v1
         {
             Webfonts = new WebfontsResource(this);
             BaseUri = GetEffectiveUri(BaseUriOverride, "https://webfonts.googleapis.com/");
-            BatchUri = GetEffectiveUri(null, "https://webfonts.googleapis.com/batch");
+            BatchUri = GetEffectiveUri(BaseUriOverride == null ? null : new System.Uri(new System.Uri(BaseUriOverride), "/batch").AbsoluteUri, "https://webfonts.googleapis.com/batch");
         }
 
         /// <summary>Gets the service supported features.</summary>
