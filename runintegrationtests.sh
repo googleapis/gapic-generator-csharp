@@ -66,8 +66,9 @@ echo "Setup GAPIC Showcase pinned to ML-KEM-1024 (0x0202) for pure PQC tests"
 ./startshowcase.sh --port :7469 --tls --tls-groups 0x0202 --ca-cert-output-file showcase-mlkem1024-ca.pem
 trust_showcase_ca showcase-mlkem1024-ca.pem
 
+unset SHOWCASE_ENDPOINT
+
 echo "Running ML-KEM-1024 negative tests (unconfigured default client)"
-SHOWCASE_ENDPOINT=https://localhost:7469 \
 SHOWCASE_MLKEM1024_ENDPOINT=https://localhost:7469 \
   dotnet test $DOTNET_TEST_ARGS --filter "FullyQualifiedName~TestMlKem1024DefaultRejected" Google.Api.Generator.IntegrationTests
 
@@ -88,7 +89,6 @@ EOF
 
   # Run in a fresh dotnet process so libcrypto reads OPENSSL_CONF at initialization.
   OPENSSL_CONF="$PWD/openssl-mlkem1024.cnf" \
-  SHOWCASE_ENDPOINT=https://localhost:7469 \
   SHOWCASE_MLKEM1024_ENDPOINT=https://localhost:7469 \
     dotnet test $DOTNET_TEST_ARGS --filter "FullyQualifiedName~TestMlKem1024OptInNegotiation" Google.Api.Generator.IntegrationTests
 fi

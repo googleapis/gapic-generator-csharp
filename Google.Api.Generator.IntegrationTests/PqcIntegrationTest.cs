@@ -65,7 +65,7 @@ namespace Google.Api.Generator.IntegrationTests
                 !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("OPENSSL_CONF")),
                 "Skipping: negative default test must run without OPENSSL_CONF opt-in.");
 
-            var client = CreateClient();
+            var client = CreateClient("SHOWCASE_MLKEM1024_ENDPOINT");
             var ex = await Assert.ThrowsAnyAsync<Exception>(async () =>
             {
                 using var call = client.GrpcClient.EchoAsync(new EchoRequest { Content = "mlkem1024-negative-test" });
@@ -112,7 +112,7 @@ namespace Google.Api.Generator.IntegrationTests
                 string.IsNullOrEmpty(opensslConf),
                 "Skipping: OPENSSL_CONF is not set for ML-KEM-1024 opt-in.");
 
-            var client = CreateClient();
+            var client = CreateClient("SHOWCASE_MLKEM1024_ENDPOINT");
             const string content = "pqc-mlkem1024-test";
 
             using var call = client.GrpcClient.EchoAsync(new EchoRequest { Content = content });

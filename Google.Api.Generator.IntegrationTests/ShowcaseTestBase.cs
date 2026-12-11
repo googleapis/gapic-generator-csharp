@@ -50,10 +50,16 @@ namespace Google.Api.Generator.IntegrationTests
         /// Creates a suitable client, throwing an exception resulting in a "skipped" test
         /// result if the Showcase endpoint hasn't been specified.
         /// </summary>
-        protected TClient CreateClient()
+        protected TClient CreateClient() => CreateClient("SHOWCASE_ENDPOINT");
+
+        /// <summary>
+        /// Creates a suitable client for the endpoint specified by <paramref name="endpointEnvVar"/>,
+        /// throwing an exception resulting in a "skipped" test result if the variable hasn't been specified.
+        /// </summary>
+        protected TClient CreateClient(string endpointEnvVar)
         {
-            string endpoint = Environment.GetEnvironmentVariable("SHOWCASE_ENDPOINT");
-            Skip.If(string.IsNullOrEmpty(endpoint));
+            string endpoint = Environment.GetEnvironmentVariable(endpointEnvVar);
+            Skip.If(string.IsNullOrEmpty(endpoint), $"Skipping: {endpointEnvVar} is not set.");
 
             var builder = new TBuilder
             {
