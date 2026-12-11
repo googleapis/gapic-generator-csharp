@@ -42,6 +42,10 @@ trust_showcase_ca() {
     [ -s "$ca_file" ] && break
     sleep 0.1
   done
+  if [ ! -s "$ca_file" ]; then
+    echo "Timed out waiting for Showcase CA cert: $ca_file" >&2
+    exit 1
+  fi
 
   # Trust Showcase's self-signed CA for TLS:
   # - Linux/macOS: .NET OpenSSL honors SSL_CERT_FILE without modifying OS stores.
@@ -56,6 +60,7 @@ trust_showcase_ca() {
 }
 
 echo "Setup GAPIC Showcase with TLS for integration tests"
+rm -f showcase-ca.pem
 ./startshowcase.sh --port :7469 --tls --ca-cert-output-file showcase-ca.pem
 trust_showcase_ca showcase-ca.pem
 
@@ -63,13 +68,14 @@ export SHOWCASE_ENDPOINT=https://localhost:7469
 dotnet test $DOTNET_TEST_ARGS Google.Api.Generator.IntegrationTests
 
 echo "Setup GAPIC Showcase pinned to ML-KEM-1024 (0x0202) for pure PQC tests"
+rm -f showcase-mlkem1024-ca.pem
 ./startshowcase.sh --port :7469 --tls --tls-groups 0x0202 --ca-cert-output-file showcase-mlkem1024-ca.pem
 trust_showcase_ca showcase-mlkem1024-ca.pem
 
 unset SHOWCASE_ENDPOINT
 
 echo "Running ML-KEM-1024 negative tests (unconfigured default client)"
-SHOWCASE_MLKEM1024_ENDPOINT=https://localhost:7469 \
+env -u OPENSSL_CONF SHOWCASE_MLKEM1024_ENDPOINT=https://localhost:7469 \
   dotnet test $DOTNET_TEST_ARGS --filter "FullyQualifiedName~TestMlKem1024DefaultRejected" Google.Api.Generator.IntegrationTests
 
 if [[ "$OSTYPE" == "linux-gnu"* ]]; then

@@ -59,9 +59,6 @@ namespace Google.Api.Generator.IntegrationTests
         public async Task TestMlKem1024DefaultRejected()
         {
             Skip.If(
-                string.IsNullOrEmpty(Environment.GetEnvironmentVariable("SHOWCASE_MLKEM1024_ENDPOINT")),
-                "Skipping: SHOWCASE_MLKEM1024_ENDPOINT is not set.");
-            Skip.If(
                 !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("OPENSSL_CONF")),
                 "Skipping: negative default test must run without OPENSSL_CONF opt-in.");
 
