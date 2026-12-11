@@ -2,13 +2,19 @@
 
 The Showcase integration tests have to be run against a
 [GAPIC Showcase](https://github.com/googleapis/gapic-showcase)
-server. This is available as a Docker image and individual
-executables.
+server, which is distributed as pre-compiled executables on the
+[GAPIC Showcase releases](https://github.com/googleapis/gapic-showcase/releases)
+page (or can be installed from source via
+`go install github.com/googleapis/gapic-showcase/cmd/gapic-showcase@latest`).
 
-To run on Windows, without needing Docker desktop:
+You can run `./runintegrationtests.sh` from the repository root to
+automatically download and start the Showcase server and execute the
+integration tests.
+
+To start the server manually on Windows:
 - Download the latest release asset ending with `-windows-amd64.tar.gz`
 - Extract the `gapic-showcase.exe` executable using `tar xzf {downloaded-file}`
-- Run `gapic-showcase.exe` in a console
+- Run `gapic-showcase.exe run` in a console
 
 Once the server is started, an environment variable
 (`SHOWCASE_ENDPOINT`) is required so the integration tests know how
