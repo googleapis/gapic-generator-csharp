@@ -38,7 +38,7 @@ namespace Google.Apis.CloudSupport.v2
             Cases = new CasesResource(this);
             Media = new MediaResource(this);
             BaseUri = GetEffectiveUri(BaseUriOverride, "https://cloudsupport.googleapis.com/");
-            BatchUri = GetEffectiveUri(null, "https://cloudsupport.googleapis.com/batch");
+            BatchUri = GetEffectiveUri(BaseUriOverride == null ? null : new System.Uri(new System.Uri(BaseUriOverride), "/batch").AbsoluteUri, "https://cloudsupport.googleapis.com/batch");
         }
 
         /// <summary>Gets the service supported features.</summary>

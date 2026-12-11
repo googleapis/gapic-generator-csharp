@@ -36,7 +36,7 @@ namespace Google.Apis.ManufacturerCenter.v1
         {
             Accounts = new AccountsResource(this);
             BaseUri = GetEffectiveUri(BaseUriOverride, "https://manufacturers.googleapis.com/");
-            BatchUri = GetEffectiveUri(null, "https://manufacturers.googleapis.com/batch");
+            BatchUri = GetEffectiveUri(BaseUriOverride == null ? null : new System.Uri(new System.Uri(BaseUriOverride), "/batch").AbsoluteUri, "https://manufacturers.googleapis.com/batch");
         }
 
         /// <summary>Gets the service supported features.</summary>

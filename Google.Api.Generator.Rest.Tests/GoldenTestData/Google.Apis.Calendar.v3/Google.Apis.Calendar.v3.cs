@@ -43,7 +43,7 @@ namespace Google.Apis.Calendar.v3
             Freebusy = new FreebusyResource(this);
             Settings = new SettingsResource(this);
             BaseUri = GetEffectiveUri(BaseUriOverride, "https://www.googleapis.com/calendar/v3/");
-            BatchUri = GetEffectiveUri(null, "https://www.googleapis.com/batch/calendar/v3");
+            BatchUri = GetEffectiveUri(BaseUriOverride == null ? null : new System.Uri(new System.Uri(BaseUriOverride), "/batch/calendar/v3").AbsoluteUri, "https://www.googleapis.com/batch/calendar/v3");
         }
 
         /// <summary>Gets the service supported features.</summary>

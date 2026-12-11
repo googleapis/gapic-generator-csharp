@@ -36,7 +36,7 @@ namespace Google.Apis.DataprocMetastore.v1
         {
             Projects = new ProjectsResource(this);
             BaseUri = GetEffectiveUri(BaseUriOverride, "https://metastore.googleapis.com/");
-            BatchUri = GetEffectiveUri(null, "https://metastore.googleapis.com/batch");
+            BatchUri = GetEffectiveUri(BaseUriOverride == null ? null : new System.Uri(new System.Uri(BaseUriOverride), "/batch").AbsoluteUri, "https://metastore.googleapis.com/batch");
         }
 
         /// <summary>Gets the service supported features.</summary>

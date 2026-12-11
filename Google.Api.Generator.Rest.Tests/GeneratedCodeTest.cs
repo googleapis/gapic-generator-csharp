@@ -14,6 +14,7 @@
 
 using Google.Apis.ManufacturerCenter.v1;
 using Google.Apis.ManufacturerCenter.v1.Data;
+using Google.Apis.Services;
 using Google.Apis.Storage.v1;
 using Google.Apis.Storage.v1.Data;
 using System;
@@ -174,6 +175,43 @@ public class GeneratedCodeTest
         string expectedJson = "{'timestamp':'2023-06-14T12:34:45.123Z'}".Replace('\'', '"');
         var actualJson = new ManufacturerCenterService().SerializeObject(issue);
         Assert.Equal(expectedJson, actualJson);
+    }
+
+    // Tests around the batch URI of a service with a non-empty base path.
+    [Theory]
+    [InlineData(null, null, "https://storage.googleapis.com/batch/storage/v1")]
+    [InlineData(null, "custom.domain", "https://storage.custom.domain/batch/storage/v1")]
+    [InlineData("https://storage-xyz.p.googleapis.com/storage/v1/", null, "https://storage-xyz.p.googleapis.com/batch/storage/v1")]
+    [InlineData("https://storage-xyz.p.googleapis.com/storage/v1/", "custom.domain", "https://storage-xyz.p.googleapis.com/batch/storage/v1")]
+    [InlineData("http://localhost:8080/storage/v1/", null, "http://localhost:8080/batch/storage/v1")]
+    [InlineData("http://localhost:8080/", null, "http://localhost:8080/batch/storage/v1")]
+    public void StorageBatchUri_BaseUriOverride(string baseUri, string universeDomain, string expectedBatchUri)
+    {
+        var service = new StorageService(new BaseClientService.Initializer
+        {
+            BaseUri = baseUri,
+            UniverseDomain = universeDomain,
+        });
+
+        Assert.Equal(expectedBatchUri, service.BatchUri);
+    }
+
+    // Tests around the batch URI of a service with an empty base path.
+    [Theory]
+    [InlineData(null, null, "https://manufacturers.googleapis.com/batch")]
+    [InlineData(null, "custom.domain", "https://manufacturers.custom.domain/batch")]
+    [InlineData("https://manufacturers-xyz.p.googleapis.com/", null, "https://manufacturers-xyz.p.googleapis.com/batch")]
+    [InlineData("https://manufacturers-xyz.p.googleapis.com/", "custom.domain", "https://manufacturers-xyz.p.googleapis.com/batch")]
+    [InlineData("http://localhost:8080/", null, "http://localhost:8080/batch")]
+    public void ManufacturerCenterBatchUri_BaseUriOverride(string baseUri, string universeDomain, string expectedBatchUri)
+    {
+        var service = new ManufacturerCenterService(new BaseClientService.Initializer
+        {
+            BaseUri = baseUri,
+            UniverseDomain = universeDomain,
+        });
+
+        Assert.Equal(expectedBatchUri, service.BatchUri);
     }
 #pragma warning restore CS0618 // Type or member is obsolete
 

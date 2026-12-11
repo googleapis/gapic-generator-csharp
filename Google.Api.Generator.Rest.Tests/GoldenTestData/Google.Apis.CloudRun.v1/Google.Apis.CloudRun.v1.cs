@@ -37,7 +37,7 @@ namespace Google.Apis.CloudRun.v1
             Namespaces = new NamespacesResource(this);
             Projects = new ProjectsResource(this);
             BaseUri = GetEffectiveUri(BaseUriOverride, "https://run.googleapis.com/");
-            BatchUri = GetEffectiveUri(null, "https://run.googleapis.com/batch");
+            BatchUri = GetEffectiveUri(BaseUriOverride == null ? null : new System.Uri(new System.Uri(BaseUriOverride), "/batch").AbsoluteUri, "https://run.googleapis.com/batch");
         }
 
         /// <summary>Gets the service supported features.</summary>
