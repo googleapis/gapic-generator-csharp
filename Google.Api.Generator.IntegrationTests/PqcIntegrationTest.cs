@@ -15,6 +15,7 @@
 using Google.Showcase.V1Beta1;
 using System;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Xunit;
@@ -23,6 +24,13 @@ namespace Google.Api.Generator.IntegrationTests
 {
     public abstract class PqcTestBase : ShowcaseTestBase<EchoClient, EchoClientBuilder>
     {
+        // OpenSSL has the ML-KEM-1024 TLS group from version 3.5.0, which OpenSSL reports as 0x30500000.
+        private const long MinOpenSslVersionForMlKem1024 = 0x30500000L;
+
+        // The OpenSSL version is only available on some platforms, so the Linux check must come first.
+        private static bool HostOpenSslSupportsMlKem1024 =>
+            OperatingSystem.IsLinux() && SafeEvpPKeyHandle.OpenSslVersion >= MinOpenSslVersionForMlKem1024;
+
         [SkippableFact]
         public async Task TestPqcNegotiation()
         {
@@ -108,6 +116,15 @@ namespace Google.Api.Generator.IntegrationTests
             Skip.If(
                 string.IsNullOrEmpty(opensslConf),
                 "Skipping: OPENSSL_CONF is not set for ML-KEM-1024 opt-in.");
+
+            // OPENSSL_CONF cannot opt in when the host OpenSSL does not have the ML-KEM-1024 group.
+            // Guard against CI environment regressions when strict mode is enabled; otherwise skip.
+            Assert.True(
+                !strictPqc || HostOpenSslSupportsMlKem1024,
+                "SHOWCASE_STRICT_PQC is enabled for ML-KEM-1024 opt-in, but the host OpenSSL is older than 3.5.0.");
+            Skip.If(
+                !HostOpenSslSupportsMlKem1024,
+                "Skipping: ML-KEM-1024 opt-in requires OpenSSL >= 3.5.0 on the host.");
 
             var client = CreateClient("SHOWCASE_MLKEM1024_ENDPOINT");
             const string content = "pqc-mlkem1024-test";
