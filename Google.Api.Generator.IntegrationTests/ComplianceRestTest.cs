@@ -49,9 +49,6 @@ namespace Google.Api.Generator.IntegrationTests
         [MemberData(nameof(Tests))]
         public void Transcoding(SerializableTest test)
         {
-            // See https://github.com/googleapis/gapic-showcase/issues/1203
-            Skip.If(test.Request.Name == "Extreme values");
-
             var rpc = test.Rpc;
             var request = test.Request;
             var client = CreateClient();
