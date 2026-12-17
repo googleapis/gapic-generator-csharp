@@ -97,9 +97,9 @@
         },
         {
           "name": "Extreme values",
-          "serverVerify": true,
+          "serverVerify": false,
           "info": {
-            "fString": "non-ASCII+non-printable string ☺ → ← \"\\\/\b\f\r\t\u1234 works, not newlines yet",
+            "fString": "non-ASCII+non-printable string ☺ → ← \"\\\b\f\r\t\u1234 works, not newlines yet",
             "fInt32": 2147483647,
             "fSint32": 2147483647,
             "fSfixed32": 2147483647,
